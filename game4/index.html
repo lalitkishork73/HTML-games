@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catch the Circle</title>
+  <style>
+    body { text-align: center; font-family: sans-serif; }
+    #circle {
+      width: 60px;
+      height: 60px;
+      background: blue;
+      border-radius: 50%;
+      position: relative;
+      margin: 40px auto;
+    }
+  </style>
+</head>
+<body>
+  <h2>Catch the Circle 8 Times!</h2>
+  <div id="circle"></div>
+  <p>Score: <span id="score">0</span></p>
+
+  <script>
+    let score = 0;
+    const circle = document.getElementById("circle");
+    const scoreText = document.getElementById("score");
+
+    circle.onclick = () => {
+      score++;
+      scoreText.innerText = score;
+      circle.style.left = Math.random() * 200 - 100 + "px";
+      circle.style.top = Math.random() * 200 - 100 + "px";
+      if (score >= 8) alert("You Win!");
+    };
+  </script>
+</body>
+</html>

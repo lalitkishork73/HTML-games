@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tap Challenge</title>
+  <style>
+    body { text-align: center; font-family: sans-serif; }
+    #box {
+      width: 100px;
+      height: 100px;
+      background: red;
+      margin: 50px auto;
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+  <h2>Tap the Box 10 Times!</h2>
+  <div id="box"></div>
+  <p>Taps: <span id="score">0</span></p>
+  <script>
+    let count = 0;
+    const box = document.getElementById("box");
+    const score = document.getElementById("score");
+
+    box.onclick = () => {
+      count++;
+      score.innerText = count;
+      box.style.left = Math.random() * 200 - 100 + "px";
+      box.style.top = Math.random() * 200 - 100 + "px";
+      if (count >= 10) alert("You win!");
+    };
+  </script>
+</body>
+</html>
